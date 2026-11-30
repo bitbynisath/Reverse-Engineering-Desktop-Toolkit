@@ -1,5 +1,6 @@
 # PyRE Studio User Guide
 # PyRE Studio User Guide
+# PyRE Studio User Guide
 
 This guide documents the user interface and functionality implemented across PyRE Studio.
 
@@ -11,7 +12,13 @@ This guide documents the user interface and functionality implemented across PyR
 ---
 
 ## 1. Overview & Interface Layout
+This guide documents the user interface and functionality implemented across PyRE Studio.
 
+---
+
+## 1. Overview & Interface Layout
+
+PyRE Studio is an all-in-one desktop environment for static reverse engineering and binary analysis.
 PyRE Studio is an all-in-one desktop environment for static reverse engineering and binary analysis.
 PyRE Studio is an all-in-one desktop environment for static reverse engineering and binary analysis.
 
@@ -28,6 +35,7 @@ The interface is structured into three primary visual zones:
 3. **Main Content Area:**
    - Displays the active module page with smooth switching and honest development state indicators.
 4. **Bottom Status Bar:**
+   - Current application activity state (`Ready`, `Viewing ...`, `Analysis complete`).
    - Current application activity state (`Ready`, `Viewing ...`, `Analysis complete`).
    - Current application activity state (`Ready`, `Viewing ...`, `Analysis complete`).
    - Selected target file name.
@@ -257,6 +265,7 @@ Click **Export Disassembly** to save a plain text disassembly listing of all cod
 
 ---
 
+## 7. Keyboard Shortcuts
 ## 9. Keyboard Shortcuts
 
 - `Ctrl+O`: Open File Dialog (automatically switches to File Analyzer and begins analysis)
