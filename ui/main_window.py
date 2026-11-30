@@ -182,13 +182,16 @@ class MainWindow(QMainWindow):
         self.string_extractor_page = StringExtractorPage(self)
         self.string_extractor_page.file_loaded.connect(self._on_file_analyzed)
         self.string_extractor_page.file_loaded.connect(self._on_file_analyzed)
+        self.string_extractor_page.file_loaded.connect(self._on_file_analyzed)
         self._add_page(PAGE_STRING_EXTRACTOR, self.string_extractor_page)
 
         self.pe_analyzer_page = PEAnalyzerPage(self)
         self.pe_analyzer_page.file_loaded.connect(self._on_file_analyzed)
+        self.pe_analyzer_page.file_loaded.connect(self._on_file_analyzed)
         self._add_page(PAGE_PE_ANALYZER, self.pe_analyzer_page)
 
         self.disassembler_page = DisassemblerPage(self)
+        self.disassembler_page.file_loaded.connect(self._on_file_analyzed)
         self.disassembler_page.file_loaded.connect(self._on_file_analyzed)
         self._add_page(PAGE_DISASSEMBLER, self.disassembler_page)
 
