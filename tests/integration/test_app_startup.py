@@ -67,9 +67,8 @@ def test_placeholder_pages_integrity(qapp: QApplication):
     config = AppConfig()
     _, window, _ = create_app(argv=[], config=config)
 
-    # In Phase 7, FileAnalyzer, HexViewer, StringExtractor, PEAnalyzer, Disassembler, and PythonAnalyzer are active
+    # Phase 8 has an active ELF inspector; Reports and History remain placeholders.
     placeholder_modules = [
-        (PAGE_ADVANCED_ANALYSIS, "Phase 8"),
         (PAGE_REPORTS, "Phase 9"),
         (PAGE_HISTORY, "Phase 9"),
     ]
@@ -79,6 +78,12 @@ def test_placeholder_pages_integrity(qapp: QApplication):
         widget = window.pages_stack.currentWidget()
         assert isinstance(widget, PlaceholderPage)
         assert widget.module_id == mod_id
+
+    window.navigate_to_page(PAGE_ADVANCED_ANALYSIS)
+    widget = window.pages_stack.currentWidget()
+    assert not isinstance(widget, PlaceholderPage)
+    assert widget.module_id == PAGE_ADVANCED_ANALYSIS
+    assert hasattr(widget, "sections_table")
 
 
 def test_pe_analyzer_page_active(qapp: QApplication):

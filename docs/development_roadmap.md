@@ -16,7 +16,7 @@ This document tracks the phased implementation gates of PyRE Studio. Each phase 
 | **5** | Windows PE Analysis | **COMPLETED** | DOS/PE headers, sections, imports (IAT), exports (EAT), resources, debug directories, Authenticode certificate metadata, 75/75 tests passing. |
 | **6** | Capstone Disassembly | **COMPLETED** | Static x86 / x86-64 disassembly via Capstone 5.x, PE section integration, colour-coded instruction table, jump/call navigation, export. |
 | **7** | Python Bytecode Analysis | **COMPLETED** | .pyc header inspection, magic numbers, code objects, constants, names, flags, and dis disassembly. |
-| **8** | Advanced Analyzers | **READY TO START** | ELF, APK, Mach-O, Shannon entropy visualization, YARA pattern scanning. |
+| **8** | Advanced Analyzers | **COMPLETED** | ELF/APK/thin Mach-O, entropy, binary comparison, optional YARA, basic control-flow, documentation, and regression tests. |
 | **9** | Reports & History | PENDING | SQLite session database, history search, JSON/CSV/HTML/PDF reporting. |
 | **10** | Release & Packaging | PENDING | Full test suite, Windows standalone PyInstaller executable packaging. |
 
@@ -83,3 +83,22 @@ This document tracks the phased implementation gates of PyRE Studio. Each phase 
 - [x] `PythonAnalyzerPage` UI with summary cards, code object dropdown, 4 tabbed panels, live search filter, and plain text export.
 - [x] `MainWindow` integration with file sync on page navigation and `.pyc`/`.py` filter options.
 - [x] Comprehensive unit and integration test coverage with synthetic fixtures.
+
+## Phase 8 Acceptance Verification
+
+- [x] ELF identification, 32/64-bit class, byte order, file type, machine, and entry point.
+- [x] Bounded section-header parsing with section names, types, address ranges, and flags.
+- [x] Bounds checks for ELF structures and a section-count safety cap.
+- [x] Unit coverage for valid ELF64 metadata, unsupported input, and truncated headers.
+- [x] APK archive listing, text manifest metadata, DEX/signing-related entry summaries, and path-name warnings without extraction.
+- [x] Thin Mach-O 32/64-bit header and validated load-command summaries.
+- [x] Unit and UI coverage for APK and Mach-O inspectors.
+- [x] Streaming file and block entropy with a 256 MiB default scan cap.
+- [x] Bounded streaming binary comparison with coalesced difference ranges.
+- [x] Optional YARA scanning with file-size and engine-time limits.
+- [x] Basic linear-sweep x86/x64 control-flow block and edge summaries.
+- [x] Background Qt workers for entropy, comparison, YARA, and control-flow tasks.
+- [x] Full regression suite after integration: 159 passed.
+- [x] Analysis UI integrations for ELF, APK, Mach-O, entropy, comparison, YARA, and control-flow.
+
+Known limitations: ELF extended section numbering, symbols, relocations, program headers, and dynamic dependencies are not implemented. APK binary XML and Mach-O fat binaries are not decoded, and APK signatures are not verified. The YARA package was unavailable in this Python 3.14 environment; its optional/missing-dependency path and API integration are tested, but live rule matching still needs a compatible environment. Basic control-flow is a linear sweep and cannot resolve indirect targets. The format inspectors run synchronously; entropy, comparison, YARA, and control-flow use background workers.
