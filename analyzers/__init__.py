@@ -1,5 +1,12 @@
 """Binary format analyzers package."""
 
+from analyzers.elf_analyzer import parse_elf
+from analyzers.apk_analyzer import parse_apk
+from analyzers.macho_analyzer import parse_macho
+from analyzers.entropy_analyzer import analyze_entropy
+from analyzers.comparison_analyzer import compare_files
+from analyzers.yara_analyzer import scan_yara
+from analyzers.control_flow_analyzer import build_control_flow
 from analyzers.disasm_analyzer import (
     disassemble_bytes,
     disassemble_pe_section,
@@ -15,6 +22,13 @@ from analyzers.python_analyzer import (
 )
 
 __all__ = [
+    "parse_elf",
+    "parse_apk",
+    "parse_macho",
+    "analyze_entropy",
+    "compare_files",
+    "scan_yara",
+    "build_control_flow",
     "parse_pe",
     "disassemble_bytes",
     "disassemble_pe_section",
