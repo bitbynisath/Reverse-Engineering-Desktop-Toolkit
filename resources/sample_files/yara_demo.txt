@@ -1,0 +1,2 @@
+Harmless PyRE Studio YARA test file.
+PYRE_STUDIO_YARA_DEMO_MARKER
