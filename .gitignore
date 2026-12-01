@@ -8,6 +8,21 @@ __pycache__/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+.pytype/
+.dmypy.json
+.coverage.*
+coverage.xml
+test-results/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
 
 # Environments
 .venv/
@@ -26,6 +41,11 @@ build/
 dist/
 *.egg-info/
 *.spec
+.eggs/
+pip-wheel-metadata/
+wheels/
+.tox/
+.nox/
 
 # PyRE Studio runtime data
 *.log
