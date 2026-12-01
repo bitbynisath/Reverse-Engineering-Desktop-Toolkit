@@ -4,11 +4,11 @@
 
 PyRE Studio is an extensible, modular, professional desktop application engineered for legitimate static file inspection, binary analysis, reverse engineering education, debugging, interoperability research, and authorized defensive security analysis.
 
-Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio operates in a **strictly non-executing, read-only mode**, guaranteeing safe analysis of untrusted binaries.
+Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio is designed for **non-executing, read-only static analysis**. Analyzers still process untrusted input, so malformed files and resource exhaustion remain possible limitations.
 
 ---
 
-## Current Status: Phase 7 Completed (Python Bytecode Analyzer Active)
+## Current Status: Phase 8 Completed (Advanced Static Analysis Active)
 
 - **Architecture:** Layered, decoupled desktop architecture separating UI from analysis services.
 - **GUI Engine:** PySide6 with custom dark charcoal/navy and light themes.
@@ -66,8 +66,12 @@ Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio operates in a **strictly
   - Bytecode instruction disassembly via standard library `dis` module with line numbers, byte offsets, opcode mnemonics, arguments, and jump targets.
   - Non-blocking `PythonWorker` on `QThread` with progress reporting and cancellation.
   - Plain text export of full Python bytecode disassembly listing.
+- **ELF Inspector (Phase 8):** Static ELF header and section inspection, including class, byte order, machine, entry point, section names/types/ranges/flags, and checked file bounds. Extended section numbering, symbols, relocations, program headers, and dynamic dependencies are not yet implemented.
+- **APK Inspector (Phase 8):** Read-only archive listing, plain XML manifest metadata, DEX and certificate-related entry summaries; does not extract files or verify signatures. Binary Android XML is recognized but not decoded.
+- **Mach-O Inspector (Phase 8):** Thin 32/64-bit header and load-command summaries with bounds checks. Universal/fat binaries and load-command payload decoding are not supported yet.
+- **Advanced analysis tools (Phase 8):** Streaming entropy summaries and binary comparison, optional bounded YARA scans, and a basic x86/x64 control-flow edge view. Analysis jobs run off the GUI thread; cancellation is not yet available for these tools.
 - **Settings & Config:** Persistent configuration stored in standard OS user paths (`~/.pyre-studio/config.json`), theme switcher, logging level preferences, and real-time dependency status.
-- **Upcoming Modules:** Transparently labeled placeholder screens detailing planned capabilities and target dependencies for Phases 8 through 10.
+- **Upcoming Modules:** Transparently labeled placeholder screens for Reports and History (Phase 9) and release packaging (Phase 10).
 
 ---
 
@@ -82,7 +86,7 @@ Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio operates in a **strictly
 | **Phase 5** | **Windows PE Analyzer** | **Completed** | DOS/PE headers, sections, imports (IAT), exports (EAT), resources, debug/PDB, Authenticode certificates |
 | **Phase 6** | **Capstone Disassembler** | **Completed** | Static x86 / x86-64 machine code disassembly, colour-coded instruction table, search/filter, jump navigation, export |
 | **Phase 7** | **Python Bytecode Analyzer** | **Completed** | .pyc header inspection, magic numbers, code objects, constants, names, flags, and dis disassembly |
-| **Phase 8** | Advanced Analyzers | Next Up | ELF, APK, Mach-O, Shannon entropy visualization, YARA scanning |
+| **Phase 8** | Advanced Analyzers | **Completed** | ELF, APK, thin Mach-O, entropy, binary comparison, optional YARA, and basic control-flow tools implemented; 159 tests passing |
 | **Phase 9** | Reports & History | Planned | SQLite session history, JSON/CSV/HTML/PDF reporting |
 | **Phase 10** | Release & Packaging | Planned | Windows standalone installer / packaging (PyInstaller) |
 
@@ -142,3 +146,6 @@ PyRE Studio treats all inspected files as untrusted:
 - [User Guide](docs/user_guide.md)
 - [Development Roadmap](docs/development_roadmap.md)
 - [Security & Safe Analysis Design](docs/security.md)
+- [ELF Inspector](docs/elf_inspector.md)
+- [APK and Mach-O Inspectors](docs/advanced_formats.md)
+- [Advanced Analysis Tools](docs/advanced_analysis.md)

@@ -1,6 +1,20 @@
 """Core typed data models."""
 
 from core.models.disasm_models import DisassembledInstruction, DisassemblyResult
+from core.models.elf_models import ELFAnalysisResult, ELFSectionInfo
+from core.models.advanced_models import (
+    APKAnalysisResult,
+    BinaryComparisonResult,
+    ControlFlowEdge,
+    ControlFlowResult,
+    DifferenceRange,
+    EntropyAnalysisResult,
+    EntropyBlock,
+    MachOAnalysisResult,
+    MachOLoadCommand,
+    YaraMatch,
+    YaraScanResult,
+)
 from core.models.disasm_models import DisassembledInstruction, DisassemblyResult
 from core.models.file_models import (
     FileAnalysisResult,
@@ -56,6 +70,19 @@ __all__ = [
     "PEAnalysisResult",
     "DisassembledInstruction",
     "DisassemblyResult",
+    "ELFAnalysisResult",
+    "ELFSectionInfo",
+    "APKAnalysisResult",
+    "MachOAnalysisResult",
+    "MachOLoadCommand",
+    "EntropyAnalysisResult",
+    "EntropyBlock",
+    "BinaryComparisonResult",
+    "DifferenceRange",
+    "YaraMatch",
+    "YaraScanResult",
+    "ControlFlowEdge",
+    "ControlFlowResult",
     "PycHeaderInfo",
     "PythonInstruction",
     "CodeObjectSummary",
