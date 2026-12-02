@@ -6,9 +6,11 @@ PyRE Studio is an extensible, modular, professional desktop application engineer
 
 Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio is designed for **non-executing, read-only static analysis**. Analyzers still process untrusted input, so malformed files and resource exhaustion remain possible limitations.
 Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio is designed for **non-executing, read-only static analysis**. Analyzers still process untrusted input, so malformed files and resource exhaustion remain possible limitations.
+Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio is designed for **non-executing, read-only static analysis**. Analyzers still process untrusted input, so malformed files and resource exhaustion remain possible limitations.
 
 ---
 
+## Current Status: Phase 8 Completed (Advanced Static Analysis Active)
 ## Current Status: Phase 8 Completed (Advanced Static Analysis Active)
 ## Current Status: Phase 8 Completed (Advanced Static Analysis Active)
 

@@ -62,6 +62,14 @@ where = ["."]
 include = ["app*", "analyzers*", "core*", "database*", "reports*", "ui*", "workers*"]
 exclude = ["tests*"]
 
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "analyzers*", "core*", "database*", "reports*", "ui*", "workers*"]
+exclude = ["tests*"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
