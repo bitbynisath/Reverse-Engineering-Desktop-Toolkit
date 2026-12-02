@@ -41,9 +41,26 @@ analysis = [
 reports = [
     "reportlab>=4.2",
 ]
+build = [
+    "pyinstaller>=6.22",
+]
+release = [
+    "pefile>=2024.8.26",
+    "capstone>=5.0.0",
+    "reportlab>=4.2",
+    "pyinstaller>=6.22",
+]
 
 [project.scripts]
 pyre-studio = "main:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "analyzers*", "core*", "database*", "reports*", "ui*", "workers*"]
+exclude = ["tests*"]
 
 [tool.setuptools]
 py-modules = ["main"]
