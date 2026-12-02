@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QHBoxLayout,
     QLabel,
+    QListWidget,
     QPushButton,
     QScrollArea,
     QVBoxLayout,
@@ -25,6 +26,7 @@ from app.constants import (
     PAGE_DASHBOARD,
     PAGE_DISASSEMBLER,
     PAGE_FILE_ANALYZER,
+    PAGE_HISTORY,
     PAGE_HEX_VIEWER,
     PAGE_PE_ANALYZER,
     PAGE_PYTHON_ANALYZER,
@@ -92,14 +94,14 @@ class DashboardPage(QWidget):
         )
         layout.addWidget(security_banner)
 
-        # Stat Cards (Honest baseline in Phase 1 before SQLite persistence)
+        # Stat Cards
         stats_layout = QHBoxLayout()
         stats_layout.setSpacing(16)
 
         self._stat_files = StatCard(
             title="Total Files Analyzed",
             value="0",
-            subtitle="Session history activates in Phase 9",
+            subtitle="Saved analysis sessions",
         )
         self._stat_engines = StatCard(
             title="Analysis Modules",
@@ -179,29 +181,16 @@ class DashboardPage(QWidget):
 
         layout.addLayout(grid)
 
-        # Recent Sessions Section (Honest empty state)
+        # Recent Sessions
         recent_hdr = QLabel("Recent Analysis Sessions")
         recent_hdr.setProperty("class", "section-header")
         layout.addWidget(recent_hdr)
 
-        empty_frame = QFrame()
-        empty_frame.setProperty("class", "card")
-        empty_layout = QVBoxLayout(empty_frame)
-        empty_layout.setContentsMargins(24, 20, 24, 20)
-        empty_layout.setSpacing(8)
-
-        empty_title = QLabel("No Recent Analysis Sessions")
-        empty_title.setStyleSheet("font-weight: 600; font-size: 13px; color: #a6adc8;")
-        empty_desc = QLabel(
-            "Select 'Open File for Analysis' above or choose a module from the sidebar to inspect a binary. "
-            "Session history and database persistence will be integrated in Phase 9."
-        )
-        empty_desc.setStyleSheet("color: #6c7086; font-size: 12px;")
-        empty_desc.setWordWrap(True)
-
-        empty_layout.addWidget(empty_title)
-        empty_layout.addWidget(empty_desc)
-        layout.addWidget(empty_frame)
+        self._recent_sessions = QListWidget()
+        self._recent_sessions.setProperty("class", "card")
+        self._recent_sessions.setMaximumHeight(180)
+        self._recent_sessions.itemDoubleClicked.connect(lambda _item: self.navigate_requested.emit(PAGE_HISTORY))
+        layout.addWidget(self._recent_sessions)
 
         # Environment & System Status Card
         sys_frame = QFrame()
@@ -231,3 +220,23 @@ class DashboardPage(QWidget):
         root_layout.setContentsMargins(0, 0, 0, 0)
         root_layout.addWidget(scroll)
         scroll.setWidget(container)
+
+    def update_history(self, count: int, sessions) -> None:
+        """Refresh the persisted analysis count and recent session list."""
+        self._stat_files.set_value(str(count))
+        self._stat_files.set_subtitle("Saved analysis sessions")
+        self._recent_sessions.clear()
+        if not sessions:
+            self._recent_sessions.addItem("No analysis sessions yet. Open a file to begin.")
+            return
+        for session in sessions:
+            self._recent_sessions.addItem(
+                f"{session.analyzed_at}  |  {session.file_name}  |  {session.detected_file_type}  |  SHA-256 {session.sha256[:12]}"
+            )
+
+    def set_history_unavailable(self) -> None:
+        """Show an honest state when the local history database cannot be opened."""
+        self._stat_files.set_value("—")
+        self._stat_files.set_subtitle("History storage unavailable")
+        self._recent_sessions.clear()
+        self._recent_sessions.addItem("Analysis history could not be loaded.")

@@ -71,7 +71,8 @@ Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio is designed for **non-ex
 - **Mach-O Inspector (Phase 8):** Thin 32/64-bit header and load-command summaries with bounds checks. Universal/fat binaries and load-command payload decoding are not supported yet.
 - **Advanced analysis tools (Phase 8):** Streaming entropy summaries and binary comparison, optional bounded YARA scans, and a basic x86/x64 control-flow edge view. Analysis jobs run off the GUI thread; cancellation is not yet available for these tools.
 - **Settings & Config:** Persistent configuration stored in standard OS user paths (`~/.pyre-studio/config.json`), theme switcher, logging level preferences, and real-time dependency status.
-- **Upcoming Modules:** Transparently labeled placeholder screens for Reports and History (Phase 9) and release packaging (Phase 10).
+- **Reports & History (Phase 9):** Searchable local SQLite session history with JSON, CSV, HTML, and optional PDF reports.
+- **Upcoming Module:** Release packaging (Phase 10).
 
 ---
 
@@ -87,7 +88,7 @@ Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio is designed for **non-ex
 | **Phase 6** | **Capstone Disassembler** | **Completed** | Static x86 / x86-64 machine code disassembly, colour-coded instruction table, search/filter, jump navigation, export |
 | **Phase 7** | **Python Bytecode Analyzer** | **Completed** | .pyc header inspection, magic numbers, code objects, constants, names, flags, and dis disassembly |
 | **Phase 8** | Advanced Analyzers | **Completed** | ELF, APK, thin Mach-O, entropy, binary comparison, optional YARA, and basic control-flow tools implemented; 159 tests passing |
-| **Phase 9** | Reports & History | Planned | SQLite session history, JSON/CSV/HTML/PDF reporting |
+| **Phase 9** | Reports & History | Complete | SQLite session history, search, deletion controls, JSON/CSV/HTML and optional PDF reporting |
 | **Phase 10** | Release & Packaging | Planned | Windows standalone installer / packaging (PyInstaller) |
 
 ---

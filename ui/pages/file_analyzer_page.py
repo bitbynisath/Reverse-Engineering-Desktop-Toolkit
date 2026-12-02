@@ -35,6 +35,7 @@ class FileAnalyzerPage(QWidget):
     """Full-featured File Analyzer screen for static binary inspection."""
 
     file_analyzed = Signal(str, int)  # file_name, file_size
+    analysis_completed = Signal(object)  # FileAnalysisResult
 
     def __init__(self, parent=None) -> None:
         super().__init__(parent)
@@ -394,6 +395,7 @@ class FileAnalyzerPage(QWidget):
         self.results_container.setVisible(True)
 
         self.file_analyzed.emit(result.metadata.file_name, result.metadata.size_bytes)
+        self.analysis_completed.emit(result)
 
     def _on_worker_error(self, error_message: str) -> None:
         self.progress_frame.setVisible(False)
