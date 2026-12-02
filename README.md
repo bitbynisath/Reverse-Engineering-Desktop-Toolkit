@@ -5,9 +5,11 @@
 PyRE Studio is an extensible, modular, professional desktop application engineered for legitimate static file inspection, binary analysis, reverse engineering education, debugging, interoperability research, and authorized defensive security analysis.
 
 Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio is designed for **non-executing, read-only static analysis**. Analyzers still process untrusted input, so malformed files and resource exhaustion remain possible limitations.
+Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio is designed for **non-executing, read-only static analysis**. Analyzers still process untrusted input, so malformed files and resource exhaustion remain possible limitations.
 
 ---
 
+## Current Status: Phase 8 Completed (Advanced Static Analysis Active)
 ## Current Status: Phase 8 Completed (Advanced Static Analysis Active)
 
 - **Architecture:** Layered, decoupled desktop architecture separating UI from analysis services.
@@ -66,6 +68,10 @@ Built with Python 3.12+ and PySide6 (Qt 6), PyRE Studio is designed for **non-ex
   - Bytecode instruction disassembly via standard library `dis` module with line numbers, byte offsets, opcode mnemonics, arguments, and jump targets.
   - Non-blocking `PythonWorker` on `QThread` with progress reporting and cancellation.
   - Plain text export of full Python bytecode disassembly listing.
+- **ELF Inspector (Phase 8):** Static ELF header and section inspection, including class, byte order, machine, entry point, section names/types/ranges/flags, and checked file bounds. Extended section numbering, symbols, relocations, program headers, and dynamic dependencies are not yet implemented.
+- **APK Inspector (Phase 8):** Read-only archive listing, plain XML manifest metadata, DEX and certificate-related entry summaries; does not extract files or verify signatures. Binary Android XML is recognized but not decoded.
+- **Mach-O Inspector (Phase 8):** Thin 32/64-bit header and load-command summaries with bounds checks. Universal/fat binaries and load-command payload decoding are not supported yet.
+- **Advanced analysis tools (Phase 8):** Streaming entropy summaries and binary comparison, optional bounded YARA scans, and a basic x86/x64 control-flow edge view. Analysis jobs run off the GUI thread; cancellation is not yet available for these tools.
 - **ELF Inspector (Phase 8):** Static ELF header and section inspection, including class, byte order, machine, entry point, section names/types/ranges/flags, and checked file bounds. Extended section numbering, symbols, relocations, program headers, and dynamic dependencies are not yet implemented.
 - **APK Inspector (Phase 8):** Read-only archive listing, plain XML manifest metadata, DEX and certificate-related entry summaries; does not extract files or verify signatures. Binary Android XML is recognized but not decoded.
 - **Mach-O Inspector (Phase 8):** Thin 32/64-bit header and load-command summaries with bounds checks. Universal/fat binaries and load-command payload decoding are not supported yet.
