@@ -18,7 +18,7 @@ This document tracks the phased implementation gates of PyRE Studio. Each phase 
 | **7** | Python Bytecode Analysis | **COMPLETED** | .pyc header inspection, magic numbers, code objects, constants, names, flags, and dis disassembly. |
 | **8** | Advanced Analyzers | **COMPLETED** | ELF/APK/thin Mach-O, entropy, binary comparison, optional YARA, basic control-flow, documentation, and regression tests. |
 | **9** | Reports & History | **COMPLETED** | SQLite session database, searchable history, safe cleanup controls, JSON/CSV/HTML and optional PDF reporting. |
-| **10** | Release & Packaging | PENDING | Full test suite, Windows standalone PyInstaller executable packaging. |
+| **10** | Release & Packaging | **COMPLETED** | Full regression suite, Windows x64 PyInstaller bundle, startup smoke check, and versioned ZIP artifact. |
 
 ---
 
@@ -114,3 +114,13 @@ Known limitations: ELF extended section numbering, symbols, relocations, program
 - [x] Persistence, report format, cleanup-boundary, active-page, and application startup tests added.
 
 PDF installation: `python -m pip install -e ".[reports]"`.
+
+## Phase 10 Acceptance Verification
+
+- [x] Reproducible Windows x64 one-folder packaging script using PyInstaller, including Qt themes, Capstone, PDF reporting, project license, and end-user launch notes.
+- [x] Release workflow installs dependencies, runs the full test suite, builds and startup-checks the bundle, and uploads the ZIP artifact for manual dispatch or version tags.
+- [x] Full regression suite: 166 passed.
+- [x] Built `dist/PyRE-Studio-0.1.0-windows-x64.zip` on Windows/Python 3.14; the bundled executable remained running through the startup smoke check.
+- [x] ZIP integrity and expected executable/license/readme entries verified.
+
+Build instructions and runtime limitations are documented in [Windows Release Build](windows_release.md).

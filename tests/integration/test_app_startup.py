@@ -1,5 +1,7 @@
 """Integration tests for PyRE Studio desktop application shell."""
 
+import pytest
+from PySide6.QtCore import QEvent
 from PySide6.QtWidgets import QApplication
 
 from app.bootstrap import create_app
@@ -23,6 +25,17 @@ from app.constants import (
     THEME_LIGHT,
 )
 from ui.pages.placeholder_page import PlaceholderPage
+
+
+@pytest.fixture(autouse=True)
+def cleanup_application_windows(qapp: QApplication):
+    """Dispose each test's top-level windows so global stylesheet updates stay bounded."""
+    yield
+    for widget in qapp.topLevelWidgets():
+        widget.close()
+        widget.deleteLater()
+    qapp.sendPostedEvents(None, QEvent.DeferredDelete)
+    qapp.processEvents()
 
 
 def test_app_startup_and_initialization(qapp: QApplication):
