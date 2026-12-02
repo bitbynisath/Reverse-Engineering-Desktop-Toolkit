@@ -4,6 +4,7 @@ from PySide6.QtWidgets import QApplication
 
 from app.bootstrap import create_app
 from app.config import AppConfig
+from core.services.analysis_service import analyze_file
 from app.constants import (
     APP_NAME,
     PAGE_ABOUT,
@@ -62,22 +63,33 @@ def test_navigation_to_all_pages(qapp: QApplication):
         assert getattr(current_widget, "module_id", None) == page_id
 
 
-def test_placeholder_pages_integrity(qapp: QApplication):
-    """Verify remaining remaining remaining placeholder pages are explicitly labeled with their target phase."""
+def test_phase_nine_pages_are_active(qapp: QApplication):
+    """Reports and History are active pages backed by the same session repository."""
     config = AppConfig()
     _, window, _ = create_app(argv=[], config=config)
 
-    # Phase 8 has an active ELF inspector; Reports and History remain placeholders.
-    placeholder_modules = [
-        (PAGE_REPORTS, "Phase 9"),
-        (PAGE_HISTORY, "Phase 9"),
-    ]
-
-    for mod_id, expected_phase in placeholder_modules:
+    for mod_id in (PAGE_REPORTS, PAGE_HISTORY):
         window.navigate_to_page(mod_id)
         widget = window.pages_stack.currentWidget()
-        assert isinstance(widget, PlaceholderPage)
+        assert not isinstance(widget, PlaceholderPage)
         assert widget.module_id == mod_id
+    assert hasattr(window.reports_page, "generate_button")
+    assert hasattr(window.history_page, "table")
+    assert window.reports_page.repository is window.history_page.repository
+
+
+def test_analysis_completion_is_persisted_once_and_updates_dashboard(qapp: QApplication, tmp_path):
+    config = AppConfig()
+    _, window, _ = create_app(argv=[], config=config)
+    window._session_repository.database_path = tmp_path / "history.db"
+    source = tmp_path / "phase9-sample.bin"
+    source.write_bytes(b"history integration sample")
+
+    window._on_analysis_completed(analyze_file(source))
+
+    assert window._session_repository.count_sessions() == 1
+    assert window.dashboard_page._stat_files._lbl_value.text() == "1"
+    assert window.reports_page.session_combo.count() == 1
 
     window.navigate_to_page(PAGE_ADVANCED_ANALYSIS)
     widget = window.pages_stack.currentWidget()

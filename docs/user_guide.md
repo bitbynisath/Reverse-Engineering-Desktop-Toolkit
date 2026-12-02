@@ -68,6 +68,14 @@ The **File Analyzer** is a core static analysis module designed to inspect, iden
    - **Exporting JSON Reports:**
      - Click **Export JSON Report** to export all findings, metadata, signatures, and hashes into a structured `.json` document.
 
+### Analysis History and Reports (Phase 9)
+
+- Successful File Analyzer runs are saved to a local SQLite history database.
+- Search history by file name, path, hash, detected type, timestamp, or status; double-click a result for details.
+- Generate JSON, CSV, or HTML reports from saved sessions. PDF requires `python -m pip install -e ".[reports]"`.
+- Deleting history removes PyRE Studio-managed report files only; original analyzed files are preserved.
+- See [Reports and Analysis History](reports_and_history.md) for storage and privacy details.
+
 ---
 
 ## 3. Hexadecimal Viewer Module (Phase 3)

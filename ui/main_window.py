@@ -44,6 +44,8 @@ from app.constants import (
 )
 from core.exceptions import FileAccessError, ValidationError
 from core.validators import validate_file_path
+from database.repositories.sessions import SessionRepository
+from reports.report_service import ReportService
 from ui.dashboard.dashboard_page import DashboardPage
 from ui.dialogs.about_dialog import AboutDialog
 from ui.navigation import SidebarNavigation
@@ -75,6 +77,8 @@ class MainWindow(QMainWindow):
         self._config = config
         self._theme_manager = theme_manager
         self._current_file: Path | None = None
+        self._session_repository = SessionRepository()
+        self._report_service = ReportService(self._session_repository)
 
         self.setWindowTitle(f"{APP_NAME} - Static Binary Analysis Toolkit")
         self.setMinimumSize(1024, 640)
@@ -168,31 +172,22 @@ class MainWindow(QMainWindow):
 
         self.file_analyzer_page = FileAnalyzerPage(self)
         self.file_analyzer_page.file_analyzed.connect(self._on_file_analyzed)
-        self.file_analyzer_page.file_analyzed.connect(self._on_file_analyzed)
-        self.file_analyzer_page.file_analyzed.connect(self._on_file_analyzed)
-        self.file_analyzer_page.file_analyzed.connect(self._on_file_analyzed)
-        self.file_analyzer_page.file_analyzed.connect(self._on_file_analyzed)
+        self.file_analyzer_page.analysis_completed.connect(self._on_analysis_completed)
         self._add_page(PAGE_FILE_ANALYZER, self.file_analyzer_page)
 
         self.hex_viewer_page = HexViewerPage(self)
-        self.hex_viewer_page.file_loaded.connect(self._on_file_analyzed)
-        self.hex_viewer_page.file_loaded.connect(self._on_file_analyzed)
         self.hex_viewer_page.file_loaded.connect(self._on_file_analyzed)
         self._add_page(PAGE_HEX_VIEWER, self.hex_viewer_page)
 
         self.string_extractor_page = StringExtractorPage(self)
         self.string_extractor_page.file_loaded.connect(self._on_file_analyzed)
-        self.string_extractor_page.file_loaded.connect(self._on_file_analyzed)
-        self.string_extractor_page.file_loaded.connect(self._on_file_analyzed)
         self._add_page(PAGE_STRING_EXTRACTOR, self.string_extractor_page)
 
         self.pe_analyzer_page = PEAnalyzerPage(self)
         self.pe_analyzer_page.file_loaded.connect(self._on_file_analyzed)
-        self.pe_analyzer_page.file_loaded.connect(self._on_file_analyzed)
         self._add_page(PAGE_PE_ANALYZER, self.pe_analyzer_page)
 
         self.disassembler_page = DisassemblerPage(self)
-        self.disassembler_page.file_loaded.connect(self._on_file_analyzed)
         self.disassembler_page.file_loaded.connect(self._on_file_analyzed)
         self._add_page(PAGE_DISASSEMBLER, self.disassembler_page)
 
@@ -203,11 +198,13 @@ class MainWindow(QMainWindow):
         self.advanced_analysis_page = AdvancedAnalysisPage(self)
         self._add_page(PAGE_ADVANCED_ANALYSIS, self.advanced_analysis_page)
 
-        self.reports_page = ReportsPage(self)
+        self.reports_page = ReportsPage(self._session_repository, self._report_service, self)
         self._add_page(PAGE_REPORTS, self.reports_page)
 
-        self.history_page = HistoryPage(self)
+        self.history_page = HistoryPage(self._session_repository, self._report_service, self)
+        self.history_page.history_changed.connect(self._refresh_history_views)
         self._add_page(PAGE_HISTORY, self.history_page)
+        self._refresh_history_views()
 
         self.settings_page = SettingsPage(self._config, self)
         self.settings_page.theme_changed.connect(self._on_theme_changed_from_settings)
@@ -292,7 +289,6 @@ class MainWindow(QMainWindow):
             "Select Target File for Static Analysis",
             self._config.default_analysis_dir,
             "All Files (*.*);;Executables (*.exe *.dll *.sys *.bin);;Documents (*.pdf *.docx);;Archives (*.zip *.7z *.tar)",
-            "All Files (*.*);;Executables (*.exe *.dll *.sys *.bin);;Documents (*.pdf *.docx);;Archives (*.zip *.7z *.tar)",
         )
 
         if not file_path:
@@ -303,12 +299,7 @@ class MainWindow(QMainWindow):
             self._current_file = validated_path
             self.lbl_current_file.setText(f"Current file: {validated_path.name}")
             self.lbl_status_msg.setText(f"Target selected: {validated_path.name}")
-            self.lbl_status_msg.setText(f"Target selected: {validated_path.name}")
             logger.info("File selected for analysis: %s", validated_path)
-
-            # Navigate to File Analyzer and start background analysis
-            self.navigate_to_page(PAGE_FILE_ANALYZER)
-            self.file_analyzer_page.load_file(validated_path)
 
             # Navigate to File Analyzer and start background analysis
             self.navigate_to_page(PAGE_FILE_ANALYZER)
@@ -323,10 +314,24 @@ class MainWindow(QMainWindow):
         self.lbl_current_file.setText(f"Current file: {file_name}")
         self.lbl_status_msg.setText(f"Analysis complete: {file_name} ({file_size} bytes)")
 
-    def _on_file_analyzed(self, file_name: str, file_size: int) -> None:
-        """Callback when FileAnalyzer completes an analysis."""
-        self.lbl_current_file.setText(f"Current file: {file_name}")
-        self.lbl_status_msg.setText(f"Analysis complete: {file_name} ({file_size} bytes)")
+    def _on_analysis_completed(self, result) -> None:
+        try:
+            self._session_repository.create_session(result)
+            self._refresh_history_views()
+            self.lbl_status_msg.setText(f"Analysis saved to history: {result.metadata.file_name}")
+        except Exception as exc:
+            logger.exception("Analysis completed but history could not be saved")
+            self.lbl_status_msg.setText(f"Analysis complete; history could not be saved: {exc}")
+
+    def _refresh_history_views(self) -> None:
+        try:
+            count = self._session_repository.count_sessions()
+            sessions = self._session_repository.list_sessions(limit=5)
+            self.dashboard_page.update_history(count, sessions)
+            self.reports_page.refresh_sessions()
+        except Exception as exc:
+            logger.warning("Could not refresh dashboard history: %s", exc)
+            self.dashboard_page.set_history_unavailable()
 
     def show_about_dialog(self) -> None:
         """Open the About dialog."""

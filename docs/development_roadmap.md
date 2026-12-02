@@ -17,7 +17,7 @@ This document tracks the phased implementation gates of PyRE Studio. Each phase 
 | **6** | Capstone Disassembly | **COMPLETED** | Static x86 / x86-64 disassembly via Capstone 5.x, PE section integration, colour-coded instruction table, jump/call navigation, export. |
 | **7** | Python Bytecode Analysis | **COMPLETED** | .pyc header inspection, magic numbers, code objects, constants, names, flags, and dis disassembly. |
 | **8** | Advanced Analyzers | **COMPLETED** | ELF/APK/thin Mach-O, entropy, binary comparison, optional YARA, basic control-flow, documentation, and regression tests. |
-| **9** | Reports & History | PENDING | SQLite session database, history search, JSON/CSV/HTML/PDF reporting. |
+| **9** | Reports & History | **COMPLETED** | SQLite session database, searchable history, safe cleanup controls, JSON/CSV/HTML and optional PDF reporting. |
 | **10** | Release & Packaging | PENDING | Full test suite, Windows standalone PyInstaller executable packaging. |
 
 ---
@@ -102,3 +102,15 @@ This document tracks the phased implementation gates of PyRE Studio. Each phase 
 - [x] Analysis UI integrations for ELF, APK, Mach-O, entropy, comparison, YARA, and control-flow.
 
 Known limitations: ELF extended section numbering, symbols, relocations, program headers, and dynamic dependencies are not implemented. APK binary XML and Mach-O fat binaries are not decoded, and APK signatures are not verified. The YARA package was unavailable in this Python 3.14 environment; its optional/missing-dependency path and API integration are tested, but live rule matching still needs a compatible environment. Basic control-flow is a linear sweep and cannot resolve indirect targets. The format inspectors run synchronously; entropy, comparison, YARA, and control-flow use background workers.
+
+## Phase 9 Acceptance Verification
+
+- [x] SQLite database initialized lazily in the per-user PyRE Studio data directory with indexed session and report tables.
+- [x] File Analyzer results are saved once after successful analysis and shown in searchable history and the dashboard.
+- [x] Stored records contain file metadata, hashes, signature results, and warnings; byte previews and file contents are excluded.
+- [x] JSON, CSV, and HTML reports are generated and tracked; PDF export is available through the optional ReportLab dependency.
+- [x] HTML output escapes untrusted metadata, CSV output guards against spreadsheet formula injection, and reports separate observations from heuristic interpretation.
+- [x] History supports search, record inspection, deleting selected/all sessions, and managed report cleanup; external files and analyzed originals are preserved.
+- [x] Persistence, report format, cleanup-boundary, active-page, and application startup tests added.
+
+PDF installation: `python -m pip install -e ".[reports]"`.

@@ -38,9 +38,20 @@ analysis = [
     "capstone>=5.0.0",
     "yara-python>=4.5.0; python_version < '3.14'",
 ]
+reports = [
+    "reportlab>=4.2",
+]
 
 [project.scripts]
 pyre-studio = "main:main"
+
+[tool.setuptools]
+py-modules = ["main"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*", "analyzers*", "core*", "database*", "reports*", "ui*", "workers*"]
+exclude = ["tests*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
